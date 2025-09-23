@@ -1,0 +1,141 @@
+{
+  "models": [
+    {
+      "name": "all-MiniLM-L6-v2",
+      "type": "sentence_transformer",
+      "dimensions": 384,
+      "description": "Lightweight and fast, good for general purposes",
+      "max_seq_length": 256,
+      "model_size_mb": 80,
+      "recommended_use_cases": [
+        "general embedding",
+        "similarity search",
+        "clustering"
+      ],
+      "performance": {
+        "speed": "fast",
+        "memory_usage": "low",
+        "accuracy": "good"
+      }
+    },
+    {
+      "name": "all-mpnet-base-v2",
+      "type": "sentence_transformer",
+      "dimensions": 768,
+      "description": "High quality embeddings with better semantic understanding",
+      "max_seq_length": 384,
+      "model_size_mb": 420,
+      "recommended_use_cases": [
+        "high-quality semantic search",
+        "document similarity",
+        "RAG applications"
+      ],
+      "performance": {
+        "speed": "medium",
+        "memory_usage": "medium",
+        "accuracy": "high"
+      }
+    },
+    {
+      "name": "all-distilroberta-v1",
+      "type": "sentence_transformer",
+      "dimensions": 768,
+      "description": "Good balance of speed and quality, based on DistilRoBERTa",
+      "max_seq_length": 512,
+      "model_size_mb": 290,
+      "recommended_use_cases": [
+        "balanced performance",
+        "production applications",
+        "moderate accuracy needs"
+      ],
+      "performance": {
+        "speed": "medium-fast",
+        "memory_usage": "medium",
+        "accuracy": "good-high"
+      }
+    },
+    {
+      "name": "text-embedding-ada-002",
+      "type": "openai",
+      "dimensions": 1536,
+      "description": "OpenAI's second generation embedding model (legacy)",
+      "max_seq_length": 8191,
+      "requires_api_key": true,
+      "cost_per_1k_tokens": 0.0001,
+      "recommended_use_cases": [
+        "high-quality embeddings",
+        "multilingual support",
+        "production applications"
+      ],
+      "performance": {
+        "speed": "depends_on_api",
+        "memory_usage": "none_local",
+        "accuracy": "very_high"
+      }
+    },
+    {
+      "name": "text-embedding-3-small",
+      "type": "openai",
+      "dimensions": 1536,
+      "description": "OpenAI's latest small embedding model with improved performance",
+      "max_seq_length": 8191,
+      "requires_api_key": true,
+      "cost_per_1k_tokens": 2e-05,
+      "recommended_use_cases": [
+        "cost-effective high quality",
+        "multilingual",
+        "general purpose"
+      ],
+      "performance": {
+        "speed": "depends_on_api",
+        "memory_usage": "none_local",
+        "accuracy": "very_high"
+      }
+    },
+    {
+      "name": "text-embedding-3-large",
+      "type": "openai",
+      "dimensions": 3072,
+      "description": "OpenAI's largest and most capable embedding model",
+      "max_seq_length": 8191,
+      "requires_api_key": true,
+      "cost_per_1k_tokens": 0.00013,
+      "recommended_use_cases": [
+        "highest accuracy needs",
+        "complex semantic understanding",
+        "premium applications"
+      ],
+      "performance": {
+        "speed": "depends_on_api",
+        "memory_usage": "none_local",
+        "accuracy": "highest"
+      }
+    }
+  ],
+  "recommendations": {
+    "for_development": "all-MiniLM-L6-v2",
+    "for_production_balanced": "all-mpnet-base-v2",
+    "for_production_fast": "all-MiniLM-L6-v2",
+    "for_production_accuracy": "text-embedding-3-large",
+    "for_multilingual": "text-embedding-3-small",
+    "for_cost_sensitive": "all-MiniLM-L6-v2"
+  },
+  "configuration_guide": {
+    "chunk_size_recommendations": {
+      "all-MiniLM-L6-v2": 200,
+      "all-mpnet-base-v2": 300,
+      "all-distilroberta-v1": 400,
+      "text-embedding-ada-002": 500,
+      "text-embedding-3-small": 500,
+      "text-embedding-3-large": 500
+    },
+    "batch_size_recommendations": {
+      "all-MiniLM-L6-v2": 64,
+      "all-mpnet-base-v2": 32,
+      "all-distilroberta-v1": 48,
+      "text-embedding-ada-002": 100,
+      "text-embedding-3-small": 100,
+      "text-embedding-3-large": 50
+    }
+  }
+}
