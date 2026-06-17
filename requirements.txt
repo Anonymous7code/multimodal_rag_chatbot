@@ -3,6 +3,6 @@ streamlit-chat==0.1.1
 streamlit-authenticator==0.2.3
 plotly==5.17.0
 requests==2.31.0
-python-dotenv==1.0.0
+python-dotenv==1.2.2
 pandas==2.1.4
 pillow==10.1.0
